@@ -1,8 +1,7 @@
+// Modal get
 const createProduct = document.getElementById("createProduct");
 const productModal = document.getElementById("productModal");
 const closeModal = document.getElementById("closeModal");
-
-const saveProduct = document.getElementById("saveProduct");
 
 // abre modal
 createProduct.addEventListener("click", () => {
@@ -35,7 +34,6 @@ function formatarPreco() {
         precoInput.value.length
     )
 }
-// toda vez quando clica no input chama function
 precoInput.addEventListener("input", formatarPreco)
 
 // quando clica no input vai pro final dele
@@ -43,4 +41,33 @@ precoInput.addEventListener("click", () => {
     const fim = precoInput.value.length
 
     precoInput.setSelectionRange(fim, fim)
+})
+
+
+// obrigatorio inputs estarem preenchidoss antes de salvar
+const nomeProdutoInput = document.getElementById("nomeProdutoInput")
+
+function verificarInputs() {
+
+    if (nomeProdutoInput.value.trim() === "" || precoInput.value === "R$00,00") {
+        return false
+    }
+    
+    return true
+}
+
+const salvarProdutoBtn = document.getElementById("salvarProdutoBtn");
+
+salvarProdutoBtn.addEventListener('click', () => {
+
+    if (verificarInputs()) {
+
+        window.alert('voce pode criar seu produto')
+
+    } else {
+
+        window.alert('adicione nome e preço para criar o produto')
+
+    }
+
 })
