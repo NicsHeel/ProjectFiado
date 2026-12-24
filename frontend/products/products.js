@@ -3,6 +3,15 @@ const createProduct = document.getElementById("createProduct");
 const productModal = document.getElementById("productModal");
 const closeModal = document.getElementById("closeModal");
 
+// Nome / Preço Inputs
+const precoInput = document.getElementById("precoInput")
+const nomeProdutoInput = document.getElementById("nomeProdutoInput")
+
+// Botao salvar produto
+const salvarProdutoBtn = document.getElementById("salvarProdutoBtn");
+
+//////////
+
 // abre modal
 createProduct.addEventListener("click", () => {
     productModal.showModal()
@@ -14,7 +23,6 @@ closeModal.addEventListener("click", () => {
 });
 
 // preço do produto como se fosse maquinha
-const precoInput = document.getElementById("precoInput")
 
 function formatarPreco() {
     let numeros = precoInput.value.replace(/\D/g, "")
@@ -45,7 +53,6 @@ precoInput.addEventListener("click", () => {
 
 
 // obrigatorio inputs estarem preenchidoss antes de salvar
-const nomeProdutoInput = document.getElementById("nomeProdutoInput")
 
 function verificarInputs() {
 
@@ -55,8 +62,6 @@ function verificarInputs() {
     
     return true
 }
-
-const salvarProdutoBtn = document.getElementById("salvarProdutoBtn");
 
 salvarProdutoBtn.addEventListener('click', () => {
 
