@@ -17,9 +17,11 @@ createProduct.addEventListener("click", () => {
     productModal.showModal()
 });
 
-// fecha modal
+// fecha modal e apaga nome / preço
 closeModal.addEventListener("click", () => {
     productModal.close()
+    precoInput.value = "R$00,00"
+    nomeProdutoInput.value = ''
 });
 
 // preço do produto como se fosse maquinha
