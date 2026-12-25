@@ -25,7 +25,6 @@ closeModal.addEventListener("click", () => {
 });
 
 // preço do produto como se fosse maquinha
-
 function formatarPreco() {
     let numeros = precoInput.value.replace(/\D/g, "")
 
@@ -46,6 +45,7 @@ function formatarPreco() {
 }
 precoInput.addEventListener("input", formatarPreco)
 
+
 // quando clica no input vai pro final dele
 precoInput.addEventListener("click", () => {
     const fim = precoInput.value.length
@@ -55,7 +55,6 @@ precoInput.addEventListener("click", () => {
 
 
 // obrigatorio inputs estarem preenchidoss antes de salvar
-
 function verificarInputs() {
 
     if (nomeProdutoInput.value.trim() === "" || precoInput.value === "R$00,00") {
@@ -65,11 +64,50 @@ function verificarInputs() {
     return true
 }
 
-salvarProdutoBtn.addEventListener('click', () => {
+// preço sem R$ e sem ser string
+function obterPrecoNumerico() {
+    let numero = precoInput.value.replace(/\D/g, "")
+
+    let valorInput = Number(numero) / 100
+
+    return valorInput
+}
+
+// salva produto Nome e Preço
+async function salvarProduto() {
+    try {
+        const response = await fetch('http://localhost:3000/produtosSalvos',{
+            method:'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                nome: nomeProdutoInput.value,
+                preço: obterPrecoNumerico()
+            })
+        })
+
+        if (!response.ok) {
+            window.alert("Erro para salvar/fetch, Contate as operações NicsHeel para ele resolver o problema!")
+            throw new Error('error to fetch')
+        }
+
+        const result = await response.json()
+
+        console.log(result);
+
+    } catch (error) {
+        console.error(error)
+        console.log(error.message);    
+    }
+
+}
+
+salvarProdutoBtn.addEventListener('click', async () => {
 
     if (verificarInputs()) {
 
-        window.alert('voce pode criar seu produto')
+        await salvarProduto()
 
     } else {
 
