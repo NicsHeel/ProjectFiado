@@ -108,6 +108,9 @@ salvarProdutoBtn.addEventListener('click', async () => {
     if (verificarInputs()) {
 
         await salvarProduto()
+        productModal.close()
+        precoInput.value = `R$00,00`
+        nomeProdutoInput.value = ``
 
     } else {
 

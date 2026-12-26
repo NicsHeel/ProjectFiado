@@ -1,63 +1,23 @@
 
+import express from 'express';
 import config from './config/config.js';
-import http from "http";
-import { readFile, writeFile } from 'fs/promises';
+import cors from 'cors'
 
-const productsFile = new URL('../database/products.json', import.meta.url);
+const app = express()
 
-const app = http.createServer((req,res) => {
-    
-    res.setHeader('Access-Control-Allow-Origin', 'http://127.0.0.1:5500')
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+app.use(cors({
+    origin: 'http://127.0.0.1:5500'
+}))
 
-    if (req.method === 'OPTIONS') {
-        res.writeHead(204)
-        return res.end()
-    }
+app.use(express.json())
 
-    if (req.method === 'POST' && req.url === '/produtosSalvos') {
-        
-        let body = ''
+app.post('/produtosSalvos', (req, res) => {
 
-        req.on('data', (chunk) => {
-            body += chunk
-        })
+    const nomePreço = req.body
 
-        req.on('end', async () => {
+    console.log(nomePreço)
 
-            try {
-                const produto = JSON.parse(body);
-
-                const dados = await readFile(productsFile, 'utf-8');
-
-                const produtos = JSON.parse(dados);
-
-                produtos.push(produto);
-
-                await writeFile(
-                    productsFile,
-                    JSON.stringify(produtos, null, 2)
-                );
-
-                res.writeHead(201, {
-                    'content-type': 'application/json'
-                });
-
-                res.end(JSON.stringify(produto));
-
-            } catch (error) {
-
-                console.error(error);
-
-                res.writeHead(500);
-                res.end();
-
-            }
-
-        });
-
-    }
+    res.status(201).send(nomePreço);
 
 })
 
