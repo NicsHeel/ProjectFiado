@@ -1,6 +1,9 @@
 
 import config from './config/config.js';
 import http from "http";
+import { readFile, writeFile } from 'fs/promises';
+
+const productsFile = new URL('../database/products.json', import.meta.url);
 
 const app = http.createServer((req,res) => {
     
@@ -21,17 +24,38 @@ const app = http.createServer((req,res) => {
             body += chunk
         })
 
-        req.on('end', () => {
-            const teste = JSON.parse(body)
+        req.on('end', async () => {
 
-            console.log(teste)
+            try {
+                const produto = JSON.parse(body);
 
-            res.writeHead(201, {
-                'content-type': 'application/json'
-            })
+                const dados = await readFile(productsFile, 'utf-8');
 
-            res.end(JSON.stringify(teste))
-        })
+                const produtos = JSON.parse(dados);
+
+                produtos.push(produto);
+
+                await writeFile(
+                    productsFile,
+                    JSON.stringify(produtos, null, 2)
+                );
+
+                res.writeHead(201, {
+                    'content-type': 'application/json'
+                });
+
+                res.end(JSON.stringify(produto));
+
+            } catch (error) {
+
+                console.error(error);
+
+                res.writeHead(500);
+                res.end();
+
+            }
+
+        });
 
     }
 
