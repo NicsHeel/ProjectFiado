@@ -2,6 +2,9 @@
 import express from 'express';
 import config from './config/config.js';
 import cors from 'cors'
+import { readFile, writeFile } from 'fs/promises';
+
+const productsFile = new URL('../database/products.json', import.meta.url);
 
 const app = express()
 
@@ -11,14 +14,34 @@ app.use(cors({
 
 app.use(express.json())
 
-app.post('/produtosSalvos', (req, res) => {
+app.post('/produtosSalvos', async (req, res) => {
 
-    const nomePreço = req.body
+    try {
+        const nomePreco = req.body
 
-    console.log(nomePreço)
+        console.log(nomePreco)
 
-    res.status(201).send(nomePreço);
+        const dados = await readFile(productsFile, 'utf-8');
 
+        const produtos = JSON.parse(dados);
+
+        produtos.push(nomePreco);
+
+        await writeFile(
+            productsFile,
+            JSON.stringify(produtos, null, 2)
+        );
+
+        res.status(201).json(nomePreco);
+
+    } catch (error) {
+        
+        console.error(error);
+
+        res.status(500).json({
+            message: 'Erro para salva produto'
+        })
+    }
 })
 
 app.listen(config.port, () => {
