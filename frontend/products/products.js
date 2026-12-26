@@ -88,7 +88,6 @@ async function salvarProduto() {
         })
 
         if (!response.ok) {
-            window.alert("Erro para salvar/fetch, Contate as operações NicsHeel para ele resolver o problema!")
             throw new Error('error to fetch')
         }
 
@@ -96,9 +95,13 @@ async function salvarProduto() {
 
         console.log(result);
 
+        return true
+
     } catch (error) {
         console.error(error)
-        console.log(error.message);    
+        console.log(error.message);
+
+        return false
     }
 
 }
@@ -107,10 +110,15 @@ salvarProdutoBtn.addEventListener('click', async () => {
 
     if (verificarInputs()) {
 
-        await salvarProduto()
-        productModal.close()
-        precoInput.value = `R$00,00`
-        nomeProdutoInput.value = ``
+        const salvou = await salvarProduto()
+
+        if (salvou) {
+            productModal.close()
+            precoInput.value = `R$00,00`
+            nomeProdutoInput.value = ``
+        } else {
+            window.alert("Erro para salvar/fetch, Contate as operações NicsHeel para ele resolver o problema!")
+        }
 
     } else {
 
