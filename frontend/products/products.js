@@ -10,6 +10,9 @@ const nomeProdutoInput = document.getElementById("nomeProdutoInput")
 // Botao salvar produto
 const salvarProdutoBtn = document.getElementById("salvarProdutoBtn");
 
+// nome e preço para o html / Section Produtos criados
+const produtosCriadosSection = document.getElementById('produtosCriadosSection')
+
 //////////
 
 // abre modal
@@ -91,10 +94,6 @@ async function salvarProduto() {
             throw new Error('error to fetch')
         }
 
-        const result = await response.json()
-
-        console.log(result);
-
         return true
 
     } catch (error) {
@@ -114,8 +113,22 @@ salvarProdutoBtn.addEventListener('click', async () => {
 
         if (salvou) {
             productModal.close()
-            precoInput.value = `R$00,00`
-            nomeProdutoInput.value = ``
+
+            const div = document.createElement('div');
+            const nomeP = document.createElement('p')
+            const precoP = document.createElement('p')
+
+            nomeP.textContent = `Nome do produto: ` + nomeProdutoInput.value
+            precoP.textContent = `Preço do produto ` + precoInput.value
+
+            div.appendChild(nomeP)
+            div.appendChild(precoP)
+
+            produtosCriadosSection.appendChild(div)
+
+            precoInput.value = "R$00,00"
+            nomeProdutoInput.value = ''
+
         } else {
             window.alert("Erro para salvar/fetch, Contate as operações NicsHeel para ele resolver o problema!")
         }
