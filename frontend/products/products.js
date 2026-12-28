@@ -119,7 +119,7 @@ salvarProdutoBtn.addEventListener('click', async () => {
             const precoP = document.createElement('p')
 
             nomeP.textContent = `Nome do produto: ` + nomeProdutoInput.value
-            precoP.textContent = `Preço do produto ` + precoInput.value
+            precoP.textContent = `Preço do produto: ` + precoInput.value
 
             div.appendChild(nomeP)
             div.appendChild(precoP)
@@ -140,3 +140,49 @@ salvarProdutoBtn.addEventListener('click', async () => {
     }
 
 })
+
+async function getProdutos() {
+
+    try {
+        const response = await fetch('http://localhost:3000/produtos') // default GET
+
+        if (!response.ok) {
+            throw new Error('GET vc errou pegando os produtos do json')
+        }
+
+        const result = await response.json()
+
+        result.forEach(produtos => {
+
+            const nomeSalvo = produtos.nome;
+            const precoSalvo = produtos.preço;
+
+            let precformated = precoSalvo.toLocaleString("pt-BR", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+                minimumIntegerDigits: 2
+            })
+
+            const preçoFormatado = "R$" + precformated
+
+            const divSalvo = document.createElement('div')
+            const nomeSalvoPr = document.createElement('p')
+            const precoSalvoPr = document.createElement('p')
+
+            nomeSalvoPr.textContent = `Nome do produto: ${nomeSalvo}`
+            precoSalvoPr.textContent = `Preço do produto: ${preçoFormatado}`
+
+            divSalvo.appendChild(nomeSalvoPr)
+            divSalvo.appendChild(precoSalvoPr)
+
+            produtosCriadosSection.appendChild(divSalvo)
+
+        });
+
+    } catch (error) {
+        console.error(error)
+        console.log(error.message)
+    }
+    
+}
+getProdutos()

@@ -44,6 +44,14 @@ app.post('/produtosSalvos', async (req, res) => {
     }
 })
 
+app.get('/produtos', async (req, res) => {
+
+    const produtosSalvos = await readFile(productsFile, 'utf-8');
+
+    res.status(200).send(produtosSalvos);
+
+})
+
 app.listen(config.port, () => {
     console.log("seu server está rodando! K");
 })
