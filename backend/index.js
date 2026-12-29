@@ -19,7 +19,23 @@ app.post('/produtosSalvos', async (req, res) => {
     try {
         const nomePreco = req.body
 
-        console.log(nomePreco)
+        if (!nomePreco) {
+            res.status(400).send('requisiçao sem body')
+            return
+        } 
+        
+        const nomeProduto = req.body.nome
+        const preçoProduto = req.body.preço
+
+        if (typeof nomeProduto !== 'string' || nomeProduto.trim() === "" ) {
+            res.status(400).send('Nome do produto invalido')
+            return
+        }
+        
+        if (!Number.isFinite(preçoProduto) || preçoProduto <= 0 ) {
+            res.status(400).send('preço do produto invalido')
+            return
+        }
 
         const dados = await readFile(productsFile, 'utf-8');
 
@@ -46,9 +62,21 @@ app.post('/produtosSalvos', async (req, res) => {
 
 app.get('/produtos', async (req, res) => {
 
-    const produtosSalvos = await readFile(productsFile, 'utf-8');
+    try {
+        
+        const produtosSalvos = await readFile(productsFile, 'utf-8');
 
-    res.status(200).send(produtosSalvos);
+        const produtos = JSON.parse(produtosSalvos);
+
+        res.status(200).json(produtos);
+
+    } catch (error) {
+        console.error(error)
+
+        res.status(500).json({
+            message: 'Erro para GET produtos'
+        })
+    }
 
 })
 
