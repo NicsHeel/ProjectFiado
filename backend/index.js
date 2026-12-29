@@ -41,14 +41,19 @@ app.post('/produtosSalvos', async (req, res) => {
 
         const produtos = JSON.parse(dados);
 
-        produtos.push(nomePreco);
+        const novoProduto = {
+            "nome": nomeProduto.trim(),
+            "preço": preçoProduto
+        }
+
+        produtos.push(novoProduto);
 
         await writeFile(
             productsFile,
             JSON.stringify(produtos, null, 2)
         );
 
-        res.status(201).json(nomePreco);
+        res.status(201).json(novoProduto);
 
     } catch (error) {
         
