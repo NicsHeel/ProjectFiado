@@ -1,4 +1,4 @@
-// Modal get
+// Modal Criar Produto
 const createProduct = document.getElementById("createProduct");
 const productModal = document.getElementById("productModal");
 const closeModal = document.getElementById("closeModal");
@@ -10,17 +10,27 @@ const nomeProdutoInput = document.getElementById("nomeProdutoInput")
 // Botao salvar produto
 const salvarProdutoBtn = document.getElementById("salvarProdutoBtn");
 
-// nome e preço para o html / Section Produtos criados
+// nome e preço para o html
 const produtosCriadosSection = document.getElementById('produtosCriadosSection')
 
 //////////
 
-// abre modal
+// Modal Editar Produto
+const editarProdutoModal = document.getElementById("editarProdutoModal")
+const butaoSalvarAlteraçoes = document.getElementById("butaoSalvarAlteraçoes")
+const FecharModalEdit = document.getElementById("FecharModalEdit")
+
+const editarNomeInput = document.getElementById("editarNomeInput")
+const editarPreçoInput = document.getElementById("editarPreçoInput")
+
+//////////
+
+// abre modal criar Produto
 createProduct.addEventListener("click", () => {
     productModal.showModal()
 });
 
-// fecha modal e apaga nome / preço
+// fecha modal criar Produto / apaga nome e preço
 closeModal.addEventListener("click", () => {
     productModal.close()
     preçoInput.value = "R$00,00"
@@ -28,8 +38,8 @@ closeModal.addEventListener("click", () => {
 });
 
 // preço do produto como se fosse maquinha
-function formatarpreço() {
-    let numeros = preçoInput.value.replace(/\D/g, "")
+function formatarpreço(inputPreço) {
+    let numeros = inputPreço.value.replace(/\D/g, "")
 
     let valor = Number(numeros) / 100
 
@@ -39,15 +49,19 @@ function formatarpreço() {
         minimumIntegerDigits: 2
     })
 
-    preçoInput.value = "R$" + preçoFormatado
+    inputPreço.value = "R$" + preçoFormatado
 
-    preçoInput.setSelectionRange(
-        preçoInput.value.length,
-        preçoInput.value.length
+    inputPreço.setSelectionRange(
+        inputPreço.value.length,
+        inputPreço.value.length
     )
 }
-preçoInput.addEventListener("input", formatarpreço)
-
+preçoInput.addEventListener("input", () => {
+    formatarpreço(preçoInput)
+})
+editarPreçoInput.addEventListener('input', () => {
+    formatarpreço(editarPreçoInput)
+})
 
 // quando clica no input vai pro final dele
 preçoInput.addEventListener("click", () => {
@@ -56,6 +70,11 @@ preçoInput.addEventListener("click", () => {
     preçoInput.setSelectionRange(fim, fim)
 })
 
+editarPreçoInput.addEventListener("click", () => {
+    const fim = editarPreçoInput.value.length
+
+    editarPreçoInput.setSelectionRange(fim, fim)
+})
 
 // obrigatorio inputs estarem preenchidoss antes de salvar
 function verificarInputs() {
@@ -83,11 +102,30 @@ function exibirProdutoHtml(nomeTextContent, preçoTextContent) {
     const nomeP = document.createElement('p');
     const preçoP = document.createElement('p');
 
+    const editarProduto = document.createElement('button')
+    const excluirProduto = document.createElement('button')
+
     nomeP.textContent = `Nome do produto: ` + nomeTextContent
     preçoP.textContent = `Preço do produto: ` + preçoTextContent
 
+    editarProduto.textContent = `Atualizar produto`
+    excluirProduto.textContent = `Excluir produto`
+
+    editarProduto.addEventListener('click', () => {
+        editarProdutoModal.showModal()
+
+    })
+
+    FecharModalEdit.addEventListener('click', () => {
+        editarProdutoModal.close()
+        editarNomeInput.value = ``
+        editarPreçoInput.value = "R$00,00"
+    })
+
     div.appendChild(nomeP)
     div.appendChild(preçoP)
+    div.appendChild(editarProduto)
+    div.appendChild(excluirProduto)
 
     produtosCriadosSection.appendChild(div)
 }
