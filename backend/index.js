@@ -41,6 +41,12 @@ app.post('/produtosSalvos', async (req, res) => {
 
         const produtos = JSON.parse(dados);
 
+        if (!Array.isArray(produtos)) {
+            console.error('problema no array')
+            res.status(500).send('problema no array')
+            return
+        }
+
         const novoProduto = {
             "nome": nomeProduto.trim(),
             "preço": preçoProduto
@@ -72,6 +78,12 @@ app.get('/produtos', async (req, res) => {
         const produtosSalvos = await readFile(productsFile, 'utf-8');
 
         const produtos = JSON.parse(produtosSalvos);
+
+        if (!Array.isArray(produtos)) {
+            console.error('problema no array')
+            res.status(500).send('problema no array')
+            return
+        }
 
         res.status(200).json(produtos);
 
